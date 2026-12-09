@@ -1,0 +1,48 @@
+'OCM.f_sq_nonneg' does not depend on any axioms
+'OCM.f_inv_pos' does not depend on any axioms
+'OCM.f_inv_le_inv' does not depend on any axioms
+'OCM.f_two_mul_le_sq_add_sq' does not depend on any axioms
+'OCM.f_pow_pos' does not depend on any axioms
+'OCM.f_pow_le_pow' does not depend on any axioms
+'OCM.el_ln_inv' does not depend on any axioms
+'OCM.el_one_sub_inv_le_ln' does not depend on any axioms
+'OCM.entropy_production_split' does not depend on any axioms
+'OCM.unconditional_power_bound' does not depend on any axioms
+'OCM.diagonal_contraction_coherence_bound' does not depend on any axioms
+'OCM.eps_efficient_extra_power_bound' does not depend on any axioms
+'OCM.free_baseline_extra_power_bound' does not depend on any axioms
+'OCM.unlinked_pair_arbitrarily_negative' does not depend on any axioms
+'OCM.covariant_incoherent_battery_nogo' does not depend on any axioms
+'OCM.joint_work_coherence_conservation' does not depend on any axioms
+'OCM.maclaurin_term_domination' does not depend on any axioms
+'OCM.stroboscopic_binary_entropy_log_lower' does not depend on any axioms
+'OCM.dimer_charpoly_roots' does not depend on any axioms
+'OCM.overdamped_rationalization_identity' does not depend on any axioms
+'OCM.overdamped_lower_sandwich' does not depend on any axioms
+'OCM.overdamped_upper_sandwich' does not depend on any axioms
+'OCM.overdamped_population_sandwich' does not depend on any axioms
+'OCM.overdamped_strictly_below_secular_plateau' does not depend on any axioms
+'OCM.exceptional_point_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OCM.secular_threshold_characterization' does not depend on any axioms
+'OCM.ring_secular_delocalization_weight' depends on axioms: [propext, Quot.sound]
+'OCM.open_chain_secular_delocalization_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OCM.dispersion_subgap_cosh_gt_one' does not depend on any axioms
+'OCM.dispersion_critical_mu2_cosh_eq_one' does not depend on any axioms
+'OCM.dispersion_inband_cosh_le_one' does not depend on any axioms
+'OCM.green_prefactor_lower_bound' depends on axioms: [propext]
+'OCM.green_prefactor_upper_bound' depends on axioms: [propext, Quot.sound]
+'OCM.schur_rate_two_sided_envelope' depends on axioms: [propext, Quot.sound]
+'OCM.thermal_discriminant_norm_identity' does not depend on any axioms
+'OCM.thermal_floor_zero_at_T0_clean' does not depend on any axioms
+'OCM.thermal_floor_nonperturbative_lower' does not depend on any axioms
+'OCM.thermal_floor_nonperturbative_upper' does not depend on any axioms
+'OCM.dim_v1_rhs_mismatch' does not depend on any axioms
+'OCM.dim_v2_rhs_is_power' does not depend on any axioms
+'OCM.dim_stroboscopic_ratio_is_power' does not depend on any axioms
+'OCM.two_sided_power_envelope_sound' does not depend on any axioms
+'OCM.rip_upper_cannot_imply_power_lower' does not depend on any axioms
+'OCM.proxy_admissible_homogeneous_zero' does not depend on any axioms
+'OCM.ballistic_arrival_false_positive' does not depend on any axioms
+'OCM.ballistic_factorial_decay_monotone' does not depend on any axioms
+'OCM.d3_ceiling_floor_ratio_witness' does not depend on any axioms
+'OCM.ceiling_cannot_lower_bound_minimal_power' does not depend on any axioms

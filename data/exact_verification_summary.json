@@ -1,0 +1,272 @@
+{
+  "all_passed": true,
+  "suites": [
+    {
+      "suite": "support_regularity_and_stroboscopic",
+      "full_rank_C_dot": "gamma*(1 - 2*delta)*log((1 - delta)/delta)/2",
+      "pure_state_log_blowup_coeff": "1/2",
+      "maclaurin_terms_verified": 11,
+      "unlinked_min_witness": "-999997",
+      "status": "PASS"
+    },
+    {
+      "suite": "secular_breakdown_and_crossover",
+      "overdamped_9x9_exact_eigenvalues": {
+        "-2/5": 1,
+        "-18/5": 1,
+        "-2": 2,
+        "0": 1,
+        "-1/5": 2,
+        "-9/5": 2
+      },
+      "secular_9x9_exact_eigenvalues": {
+        "-2": 4,
+        "0": 1,
+        "-1": 4
+      },
+      "sandwich_witnesses": [
+        {
+          "Omega": "4/5",
+          "kappa_amp": "2/5",
+          "lower": "8/25",
+          "upper": "16/25"
+        },
+        {
+          "Omega": "3/5",
+          "kappa_amp": "1/5",
+          "lower": "9/50",
+          "upper": "9/25"
+        },
+        {
+          "Omega": "8/17",
+          "kappa_amp": "2/17",
+          "lower": "32/289",
+          "upper": "64/289"
+        },
+        {
+          "Omega": "5/13",
+          "kappa_amp": "1/13",
+          "lower": "25/338",
+          "upper": "25/169"
+        },
+        {
+          "Omega": "20/101",
+          "kappa_amp": "2/101",
+          "lower": "200/10201",
+          "upper": "400/10201"
+        },
+        {
+          "Omega": "40/401",
+          "kappa_amp": "2/401",
+          "lower": "800/160801",
+          "upper": "1600/160801"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "suite": "combes_thomas_buffer_chain",
+      "mu": "5",
+      "omega_b": "2",
+      "exp_q": "2",
+      "c_min": "9/6416",
+      "c_max": "1/400",
+      "eps_20_G_1N_sq_lt_1e_14": true,
+      "critical_mu2_verified_up_to_eps": 7,
+      "chain_rows": [
+        {
+          "eps": 0,
+          "G_1N": "1/25",
+          "G_NN": "1/25",
+          "kappa_schur": "1/626",
+          "ratio_to_4_neg_eps": "1/626"
+        },
+        {
+          "eps": 1,
+          "G_1N": "2/105",
+          "G_NN": "1/21",
+          "kappa_schur": "2/5525",
+          "ratio_to_4_neg_eps": "8/5525"
+        },
+        {
+          "eps": 2,
+          "G_1N": "4/425",
+          "G_NN": "21/425",
+          "kappa_schur": "8/90533",
+          "ratio_to_4_neg_eps": "128/90533"
+        },
+        {
+          "eps": 3,
+          "G_1N": "8/1705",
+          "G_NN": "17/341",
+          "kappa_schur": "32/1457125",
+          "ratio_to_4_neg_eps": "2048/1457125"
+        },
+        {
+          "eps": 4,
+          "G_1N": "16/6825",
+          "G_NN": "341/6825",
+          "kappa_schur": "128/23348453",
+          "ratio_to_4_neg_eps": "32768/23348453"
+        },
+        {
+          "eps": 5,
+          "G_1N": "32/27305",
+          "G_NN": "273/5461",
+          "kappa_schur": "512/373713125",
+          "ratio_to_4_neg_eps": "524288/373713125"
+        },
+        {
+          "eps": 6,
+          "G_1N": "64/109225",
+          "G_NN": "5461/109225",
+          "kappa_schur": "2048/5979961573",
+          "ratio_to_4_neg_eps": "8388608/5979961573"
+        },
+        {
+          "eps": 7,
+          "G_1N": "128/436905",
+          "G_NN": "4369/87381",
+          "kappa_schur": "8192/95681591525",
+          "ratio_to_4_neg_eps": "134217728/95681591525"
+        },
+        {
+          "eps": 8,
+          "G_1N": "256/1747625",
+          "G_NN": "87381/1747625",
+          "kappa_schur": "32768/1530914289893",
+          "ratio_to_4_neg_eps": "2147483648/1530914289893"
+        },
+        {
+          "eps": 9,
+          "G_1N": "512/6990505",
+          "G_NN": "69905/1398101",
+          "kappa_schur": "131072/24494663940325",
+          "ratio_to_4_neg_eps": "34359738368/24494663940325"
+        },
+        {
+          "eps": 10,
+          "G_1N": "1024/27962025",
+          "G_NN": "1398101/27962025",
+          "kappa_schur": "524288/391914764253413",
+          "ratio_to_4_neg_eps": "549755813888/391914764253413"
+        },
+        {
+          "eps": 11,
+          "G_1N": "2048/111848105",
+          "G_NN": "1118481/22369621",
+          "kappa_schur": "2097152/6270636792887525",
+          "ratio_to_4_neg_eps": "8796093022208/6270636792887525"
+        },
+        {
+          "eps": 12,
+          "G_1N": "4096/447392425",
+          "G_NN": "22369621/447392425",
+          "kappa_schur": "8388608/100330190945532133",
+          "ratio_to_4_neg_eps": "140737488355328/100330190945532133"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "suite": "secular_delocalization",
+      "ring_outside_weight": {
+        "2": "1/2",
+        "4": "3/4",
+        "6": "5/6",
+        "8": "7/8",
+        "10": "9/10",
+        "20": "19/20"
+      },
+      "open_chain_outside_weight": {
+        "2": "1/2",
+        "3": "5/8",
+        "4": "7/10",
+        "5": "3/4",
+        "6": "11/14"
+      },
+      "open_chain_N10": "19/22",
+      "status": "PASS"
+    },
+    {
+      "suite": "finite_temp_thermal_floor",
+      "T0_eigenvalues": [
+        "-I*g",
+        "I*g - gamma_0"
+      ],
+      "discriminant_identity_verified": true,
+      "witnesses": [
+        {
+          "gamma_0": "2",
+          "g": "1",
+          "z": "1/4",
+          "lower": "4/25",
+          "upper": "16/25"
+        },
+        {
+          "gamma_0": "4",
+          "g": "1",
+          "z": "1/10",
+          "lower": "8/121",
+          "upper": "32/121"
+        },
+        {
+          "gamma_0": "1",
+          "g": "2",
+          "z": "1/2",
+          "lower": "32/153",
+          "upper": "128/153"
+        },
+        {
+          "gamma_0": "2",
+          "g": "1/3",
+          "z": "1/100",
+          "lower": "20/10201",
+          "upper": "80/10201"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "suite": "proxy_pathologies",
+      "ballistic_leading_amplitudes_at_t1": {
+        "1": "1",
+        "2": "1/2",
+        "3": "1/6",
+        "4": "1/24",
+        "5": "1/120",
+        "6": "1/720"
+      },
+      "d3_rates": {
+        "Gamma_01": "10001/100",
+        "Gamma_02": "100",
+        "Gamma_12": "1/100",
+        "ceiling_to_floor_ratio": "10001"
+      },
+      "status": "PASS"
+    },
+    {
+      "suite": "dimensional_and_envelope_audit",
+      "v1_rhs_dim": [
+        1,
+        2,
+        -2
+      ],
+      "v2_rhs_dim": [
+        1,
+        2,
+        -3
+      ],
+      "power_dim": [
+        1,
+        2,
+        -3
+      ],
+      "sandwich_witness": {
+        "P_lo": "6/125",
+        "P_hi": "3/25"
+      },
+      "status": "PASS"
+    }
+  ]
+}
