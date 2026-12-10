@@ -16,7 +16,7 @@ Self-contained, formally verified Version 2 upgrade of `ARR-2025-13JDAZFXPP81EBY
 
 - **Standalone Zero-Mathlib Lean 4.36.0 (`lean/`):** `49` audited headline declarations across 5 modules (`OrderedFieldCore.lean`, `StroboscopicMaintenance.lean`, `SecularBreakdown.lean`, `CombesThomasAndThermal.lean`, `ProxyAndDimensions.lean`) plus `AuditAxioms.lean` (`-DwarningAsError=true`, `0 sorry`, `0 warnings`, `0 native_decide`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
 - **AST-Audited Zero-Float Exact Python/SymPy (`src/`, `tests/`):** `src/ast_zero_float_audit.py` enforces zero float/complex literals or casts across `src/` and `tests/`; `src/exact_verify.py` verifies 7 independent exact rational/symbolic suites; `pytest -v -W error` passes `8/8`.
-- **Manuscript (`paper.tex`, `paper.pdf`):** 21-page stamped AIRR.SCIENCE PDF with 3 publication-quality vector figures (`figures/`).
+- **Manuscript (`paper.tex`, `paper.pdf`):** 22-page stamped AIRR.SCIENCE PDF with 3 publication-quality vector figures (`figures/`).
 
 ## Reproducibility
 
