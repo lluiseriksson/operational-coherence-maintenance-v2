@@ -2,9 +2,27 @@
   "manuscript": "CC-BY-4.0",
   "metadata": "CC0-1.0",
   "code": [
-    "MIT"
+    {
+      "spdx": "MIT",
+      "path": "src"
+    },
+    {
+      "spdx": "MIT",
+      "path": "lean"
+    },
+    {
+      "spdx": "MIT",
+      "path": "tests"
+    },
+    {
+      "spdx": "MIT",
+      "path": "scripts"
+    }
   ],
   "data": [
-    "CC0-1.0"
+    {
+      "spdx": "MIT",
+      "path": "data"
+    }
   ]
 }

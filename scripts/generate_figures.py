@@ -147,7 +147,7 @@ def make_fig2() -> None:
 
     ax2.fill_between(x, lo_th, hi_th, color=TEAL, alpha=0.18, label=r"Non-perturbative sandwich $[1,\,4]\cdot \frac{4\gamma_0 g^2}{\gamma_0^2+4g^2}\frac{z}{(1+z)^2}$")
     ax2.semilogy(x, Gamma_th, color=TEAL, lw=2.2, label=r"Exact thermal dephasing floor $\Gamma_{\mathrm{th}}(\beta)$")
-    ax2.semilogy(x, P_floor, color=AMBER, lw=2.0, ls="--", label=r"Maintenance power floor $P_{\mathrm{th}}/\Delta_{\mathrm{gap}}=\Gamma_{\mathrm{th}}/(\beta\Delta_{\mathrm{gap}})$")
+    ax2.semilogy(x, P_floor, color=AMBER, lw=2.0, ls="--", label=r"Thermal power scale $k_B T\Gamma_{\mathrm{th}}/\Delta_{\mathrm{gap}}=\Gamma_{\mathrm{th}}/(\beta\Delta_{\mathrm{gap}})$")
     ax2.set_xlabel(r"Inverse thermal gap ratio $x = \beta \Delta_{\mathrm{gap}}$ ($\gamma_0=2,\,g=1$)")
     ax2.set_ylabel(r"Separation-independent rate / power scale")
     ax2.set_title(r"(b) Finite-Temperature ($T>0$) Thermal-Activation Floor")

@@ -57,12 +57,35 @@ def verify_support_regularity_and_stroboscopic() -> dict:
     unlinked_diffs = [Fraction(3, 1) - Fraction(M, 1) for M in (10, 100, 1000, 1000000)]
     assert unlinked_diffs[-1] < Fraction(-999000, 1)
 
+    # Exact 2-qubit resonant (H_S + H_W)-covariance witness: commutes with Delta_{H+H_W}, NOT Delta_S x Delta_W
+    H_tot = sp.diag(0, 1, 1, 2)
+    s2 = sp.sqrt(2)
+    U_res = sp.Matrix([
+        [1, 0, 0, 0],
+        [0, 1 / s2, sp.I / s2, 0],
+        [0, sp.I / s2, 1 / s2, 0],
+        [0, 0, 0, sp.I],
+    ])
+    assert sp.simplify(U_res.H * U_res - sp.eye(4)) == sp.zeros(4, 4)
+    assert sp.simplify(U_res * H_tot - H_tot * U_res) == sp.zeros(4, 4)
+    # Test on Hermitian resonant off-diagonal operator E_res = i(|01><10| - |10><01|)
+    E_res = sp.zeros(4, 4)
+    E_res[1, 2] = sp.I
+    E_res[2, 1] = -sp.I
+    # Delta_{H+H_W}(E_res) = E_res (same total energy 1), whereas (Delta_S x Delta_W)(E_res) = 0
+    local_pinch = lambda M: sp.diag(M[0, 0], M[1, 1], M[2, 2], M[3, 3])
+    rot_E = sp.simplify(U_res * E_res * U_res.H)
+    assert local_pinch(rot_E) != local_pinch(E_res)
+    assert sp.simplify(local_pinch(rot_E)[1, 1] - sp.Integer(1)) == 0
+    assert sp.simplify(local_pinch(rot_E)[2, 2] + sp.Integer(1)) == 0
+
     return {
         "suite": "support_regularity_and_stroboscopic",
         "full_rank_C_dot": str(expected_C_dot),
         "pure_state_log_blowup_coeff": _rational_str(asymp_coeff),
         "maclaurin_terms_verified": 11,
         "unlinked_min_witness": _rational_str(unlinked_diffs[-1]),
+        "resonant_covariance_breaks_local_pinching": True,
         "status": "PASS",
     }
 
@@ -141,10 +164,14 @@ def verify_secular_breakdown_and_crossover() -> dict:
             "upper": _rational_str(hi),
         })
 
-    # Exact secular Davies generator on same dimer: Omega-independent spectrum!
+    # Exact secular Davies generator in eigenbasis {|00>, |+>, |->}:
+    # (i) Interaction-picture dissipator D_sec has Omega-independent real spectrum {0^1, (-gam/4)^4, (-gam/2)^4}
+    # (ii) Full L_sec = -i[H_eigen, .] + D_sec in omega_0-rotating frame has imaginary shifts +/-i*Om, +/-2i*Om
     ap = sp.Matrix([[0, 1, 0], [0, 0, 0], [0, 0, 0]])
     am = sp.Matrix([[0, 0, 1], [0, 0, 0], [0, 0, 0]])
-    L_sec = sp.Rational(1, 2) * gam * (
+    H_eigen = sp.diag(0, Om, -Om)
+    L_ham_eigen = -I_u * (sp.kronecker_product(I3, H_eigen) - sp.kronecker_product(H_eigen.T, I3))
+    D_sec = sp.Rational(1, 2) * gam * (
         sp.kronecker_product(ap.conjugate(), ap)
         - sp.Rational(1, 2) * sp.kronecker_product(I3, ap.H * ap)
         - sp.Rational(1, 2) * sp.kronecker_product((ap.H * ap).T, I3)
@@ -152,13 +179,26 @@ def verify_secular_breakdown_and_crossover() -> dict:
         - sp.Rational(1, 2) * sp.kronecker_product(I3, am.H * am)
         - sp.Rational(1, 2) * sp.kronecker_product((am.H * am).T, I3)
     )
-    ev_sec = L_sec.subs(gam, 4).eigenvals()
-    assert ev_sec == {sp.Integer(0): 1, sp.Integer(-1): 4, sp.Integer(-2): 4}
+    ev_d_sec = D_sec.subs(gam, 4).eigenvals()
+    assert ev_d_sec == {sp.Integer(0): 1, sp.Integer(-1): 4, sp.Integer(-2): 4}
+
+    L_sec_full = sp.simplify(L_ham_eigen + D_sec)
+    ev_sec_full = L_sec_full.subs({gam: 4, Om: sp.Rational(3, 5)}).eigenvals()
+    expected_sec_full = {
+        sp.Integer(0): 1,
+        sp.Integer(-1) + sp.Rational(3, 5) * I_u: 2,
+        sp.Integer(-1) - sp.Rational(3, 5) * I_u: 2,
+        sp.Integer(-2): 2,
+        sp.Integer(-2) + sp.Rational(6, 5) * I_u: 1,
+        sp.Integer(-2) - sp.Rational(6, 5) * I_u: 1,
+    }
+    assert ev_sec_full == expected_sec_full
 
     return {
         "suite": "secular_breakdown_and_crossover",
         "overdamped_9x9_exact_eigenvalues": {str(k): v for k, v in ev_over.items()},
-        "secular_9x9_exact_eigenvalues": {str(k): v for k, v in ev_sec.items()},
+        "secular_dissipator_9x9_eigenvalues": {str(k): v for k, v in ev_d_sec.items()},
+        "secular_full_9x9_eigenvalues_at_Om_3_5": {str(k): v for k, v in ev_sec_full.items()},
         "sandwich_witnesses": sandwich_rows,
         "status": "PASS",
     }
@@ -326,6 +366,17 @@ def verify_finite_temp_thermal_floor() -> dict:
     ev_T0 = A_T0.eigenvals()
     assert any(sp.simplify(k - (-sp.I * g)) == 0 for k in ev_T0)
     assert any(sp.simplify(k - (sp.I * g - gam0)) == 0 for k in ev_T0)
+
+    # Short-time Zeno onset on product state rho_P x tau_{beta,B}: c_0(0)=1/(1+z), c_1(0)=z/(1+z)
+    c_init = sp.Matrix([1 / (1 + z), z / (1 + z)])
+    ones_T = sp.Matrix([[1, 1]])
+    c_dot_0 = sp.simplify((ones_T * A_th * c_init)[0, 0])
+    c_ddot_0 = sp.simplify((ones_T * (A_th**2) * c_init)[0, 0])
+    # |c(t)|^2 = |1 + c_dot_0 t + (1/2) c_ddot_0 t^2 + ...|^2
+    # Linear term in |c(t)|^2 is 2*Re(c_dot_0) = 0 (purely unitary at t=0+!), quadratic coeff is |c_dot_0|^2 + Re(c_ddot_0)
+    assert sp.simplify(sp.re(c_dot_0)) == 0
+    quad_coeff = sp.simplify(c_dot_0 * sp.conjugate(c_dot_0) + sp.re(c_ddot_0))
+    assert sp.simplify(quad_coeff + 4 * g**2 * z / (1 + z) ** 2) == 0
 
     a, b = sp.symbols("a b", positive=True)
     delta_p = (1 - z) / (1 + z)

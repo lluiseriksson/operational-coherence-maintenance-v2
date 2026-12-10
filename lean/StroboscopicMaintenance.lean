@@ -98,7 +98,25 @@ theorem covariant_incoherent_battery_nogo (C_target C_after dC dC_W : F)
     rw [f_add_zero, f_sub_add_cancel] at h1; exact h1
   exact f_le_lt_trans h_mono hlt
 
-/-- Headline 16: Joint work-and-coherence conservation law for covariant clock-assisted maintenance. -/
+/-- Headline 16a: Universal single-cycle battery-coherence budget under (H+H_W)-covariance (valid even with S-W resonances). -/
+theorem covariant_single_cycle_battery_budget (C_target dC C_W_before A_in A_out : F)
+    (h_tr : fLe C_target A_out)
+    (h_dp : fLe A_out A_in)
+    (h_finer : fLe A_in (fAdd (fSub C_target dC) C_W_before)) :
+    fLe dC C_W_before := by
+  have h1 : fLe C_target (fAdd (fSub C_target dC) C_W_before) :=
+    f_le_trans (f_le_trans h_tr h_dp) h_finer
+  have h2 := f_add_le_add_left (fNeg C_target) h1
+  rw [f_add_left_neg] at h2
+  have hR : fAdd (fNeg C_target) (fAdd (fSub C_target dC) C_W_before) = fSub C_W_before dC := by
+    rw [f_sub_def, ← f_add_assoc (fNeg C_target), ← f_add_assoc (fNeg C_target) C_target,
+        f_add_left_neg, f_zero_add, f_add_comm, ← f_sub_def]
+  rw [hR] at h2
+  have h3 := f_add_le_add_right dC h2
+  rw [f_zero_add, f_sub_add_cancel] at h3
+  exact h3
+
+/-- Headline 16b: Joint work-and-local-coherence conservation under local-pinching (Delta_S x Delta_W) covariance. -/
 theorem joint_work_coherence_conservation (W kBT dD dC C_target C_W_before C_W_after : F)
     (h_work : fLe (fMul kBT (fAdd dD dC)) W)
     (h_cov_mono : fLe (fAdd C_target C_W_after) (fAdd (fSub C_target dC) C_W_before)) :

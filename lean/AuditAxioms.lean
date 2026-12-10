@@ -1,8 +1,8 @@
 /-
   AuditAxioms.lean
-  Exhaustive axiom audit of all 48 headline declarations across:
+  Exhaustive axiom audit of all 49 headline declarations across:
     - OrderedFieldCore.lean (8)
-    - StroboscopicMaintenance.lean (10)
+    - StroboscopicMaintenance.lean (11)
     - SecularBreakdown.lean (10)
     - CombesThomasAndThermal.lean (10)
     - ProxyAndDimensions.lean (10)
@@ -28,7 +28,7 @@ open OCM
 #print axioms el_ln_inv
 #print axioms el_one_sub_inv_le_ln
 
--- StroboscopicMaintenance (10 headline declarations)
+-- StroboscopicMaintenance (11 headline declarations)
 #print axioms entropy_production_split
 #print axioms unconditional_power_bound
 #print axioms diagonal_contraction_coherence_bound
@@ -36,6 +36,7 @@ open OCM
 #print axioms free_baseline_extra_power_bound
 #print axioms unlinked_pair_arbitrarily_negative
 #print axioms covariant_incoherent_battery_nogo
+#print axioms covariant_single_cycle_battery_budget
 #print axioms joint_work_coherence_conservation
 #print axioms maclaurin_term_domination
 #print axioms stroboscopic_binary_entropy_log_lower

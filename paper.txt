@@ -1,4 +1,4 @@
-AIRR.SCIENCE · ARR-2025-13JDAZFXPP81EBY4 v2 [Quantum Physics] 9 Dec 2026
+AIRR.SCIENCE · ARR-2025-13JDAZFXPP81EBY4 v2 [Quantum Physics] 10 Dec 2026
 
 Operational Coherence Maintenance Under
 Finite-Dimensional Open Dynamics:
@@ -8,11 +8,11 @@ and Certified Rate-Proxy Diagnostics
 Lluis Eriksson
 Independent Researcher, Östersund, Sweden
 editor@airr.science
-December 9, 2026
+December 10, 2026
 
 (ARR-2025-13JDAZFXPP81EBY4, Version 2)
-Abstract
 
+Abstract
 We present a self-contained, formally verified Version 2 upgrade of ARR-2025-13JDAZFXPP81EBY4,
 replacing the archived Version 1 companion note with complete definitions, standalone proofs,
 exact finite-dimensional models, and machine-checked verification across all three layers of
@@ -20,18 +20,19 @@ operational coherence maintenance. First (Layer I, Section 2), we prove an exact
 regularity dichotomy: on full-rank states ρ > 0, Ċ∆,loss
 (ρ) = − Tr[L(ρ)(ln ρ − ln ∆[ρ])] is finite
 +
-and splits σ(ρ) = Ddiag (ρ) + Ċ∆,loss (ρ) in consistent units of s−1 , whereas on pure |+⟩⟨+|
+and splits σ(ρ) = Ddiag (ρ) + Ċ∆,loss
+(ρ) in consistent units of s−1 , whereas on pure |+⟩⟨+|
 +
 under pure dephasing Ċ∆,loss
 diverges as limt→0+ ∆C/(t ln(1/γt)) = γ/2. Finite stroboscopic
 min
 cycle time ∆t > 0 regularizes every state, giving Pcyc
-(ρ, ∆t) ≥ (kB T /∆t)[∆Ddiag + ∆C],
+(ρ, ∆t) ≥ (kB T /∆t)[∆Ddiag + ∆C], the
 ∗
-the pure-state law Pcyc = Θ(kB T γ ln(1/γ∆t)), covariant incoherent-battery impossibility and
-joint work–coherence conservation, and a constructive −∞ refutation of unlinked strategy-pair
-subtraction. Second (Layer II, Section 3), for a hybridized probe–sink dimer with splitting
-Ω(ϵ) = ∆0 rϵ (0 < r < 1) and local rate γloc > 0, we compute the exact 9 × 9 non-secular
+pure-state law Pcyc = Θ(kB T γ ln(1/γ∆t)), covariant incoherent-battery impossibility, universal
+joint-asymmetry and initial-battery coherence conservation (plus exact local depletion under localpinching covariance, noting the resonant caveat), and a constructive −∞ refutation of unlinked
+strategy-pair subtraction. Second (Layer II, Section 3), for a hybridized probe–sink dimer with
+splitting Ω(ϵ) = ∆0 rϵ (0 < r < 1) and local rate γloc > 0, we compute the exact 9 × 9 non-secular
 Liouvillian spectrum and identify the secular-breakdown threshold ϵsec = ln(4∆0 /γloc )/ ln(1/r):
 the rate transitions from the flat secular plateau γloc /4 (ϵ < ϵsec ) across the exceptional point
 Ωc = γloc /4 into the non-asymptotic sandwich 2Ω(ϵ)2 /γloc ≤ κamp (ϵ) ≤ 4Ω(ϵ)2 /γloc (ϵ > ϵsec ).
@@ -52,15 +53,15 @@ independent floor inside [4, 16] · γ 2γ+4g
 ), and axiomatize certified rate-proxy
 2 (1+z)2 (z = e
 0
-extraction with two pathology witnesses (gapless unitary arrival 1/ϵ! and a d = 3 ceilingto-floor spread of 10,001×). All 48 headline declarations are machine-checked in standalone
+extraction with two pathology witnesses (gapless unitary arrival 1/ϵ! and a d = 3 ceilingto-floor spread of 10,001×). All 49 headline declarations are machine-checked in standalone
 zero-Mathlib Lean 4.36.0 (-DwarningAsError=true, 0 sorry, axioms within [propext, Classical.choice,
 Quot.sound]), paired with an AST-audited zero-float SymPy suite (7 suites, 8/8 pytest -W error)
-in lluiseriksson/operational-coherence-maintenance-v2 (tag v1.0.0).
+in lluiseriksson/operational-coherence-maintenance-v2 (tag v1.0.1).
 
-Keywords: open quantum systems, operational coherence maintenance, quantum thermodynamics,
 1
 
-battery-assisted thermal operations, secular approximation breakdown, Combes–Thomas Green’s
+Keywords: open quantum systems, operational coherence maintenance, quantum thermodynamics,
+battery-assisted thermal operations, secular approximation breakdown, Combes–Thomas Green’s
 function, thermal dephasing floor, rate-proxy diagnostics, Lean 4 formal verification.
 
 1
@@ -83,8 +84,7 @@ specification in Definition 2.1, causing Ċ∆,loss
 ∆ with conflicting energy vs. rate units, P
 under pure dephasing; (iii) undefined notation (σ, Ḟdiag
 min ,
-∆
-Pextra , population autonomy, ϵ-efficiency, µ, ωb , P (ϵ), Kν , C ); (iv) a dimensional mismatch and
+Pextra , population autonomy, ϵ-efficiency, µ, ωb , P (ϵ), Kν , C ∆ ); (iv) a dimensional mismatch and
 inequality-direction inversion in Section 5 (Pextra ≳ kB T Kν (mϵ)C ∆ (ρ) bounds power by energy and
 combines an upper rate bound with a lower power bound); (v) an unvalidated physical interpretation
 of a delocalized strict-secular Davies floor at arbitrary separation ϵ without testing secular validity
@@ -109,7 +109,6 @@ Using the exact 9 × 9 non-secular GKLS Liouvillian of a hybridized probe–sink
 Ω(ϵ) = ∆0 rϵ , we prove an exact crossover at ϵsec = ln(4∆0 /γloc )/ ln(1/r) from the flat secular
 plateau γloc /4 to the overdamped non-asymptotic sandwich [2Ω(ϵ)2 /γloc , 4Ω(ϵ)2 /γloc ], and prove
 exact finite-size secular jump-operator delocalization (1 − 1/N on rings; (2N − 1)/(2N + 2) on
-
 2
 
 open chains). This resolves the local-vs-global master-equation paradox [14, 19, 20] for geometric
@@ -137,7 +136,7 @@ pathology theorems: a gapless dissipation-free unitary arrival false positive (|
 and a completely positive d = 3 pure-dephasing generator with a 10,001× ceiling-to-floor spread.
 Table 2 in Section 6 records the complete point-by-point v1-to-v2 audit (including the historical
 metadata reconciliation that the archived v1 record imported the July 2026 companion text, now
-superseded by this self-contained v2), alongside the 48-declaration Lean 4.36.0 cross-reference table
+superseded by this self-contained v2), alongside the 49-declaration Lean 4.36.0 cross-reference table
 and an explicit Formalization Boundary statement.
 
 2
@@ -468,8 +467,8 @@ In the free-baseline case (Pcyc (sdiag ) = 0, ε = 0), Pextra (ρ, ∆t) = Pcyc
 
 (c) Exact pure-state logarithmic scaling: For pure |+⟩⟨+| under pure dephasing at rate γ > 0,
 −γ∆t
-setting p(∆t) := 1−e2
 ∈ (0, 12 ),
+setting p(∆t) := 1−e2
 min
 Pcyc
 (|+⟩⟨+|, ∆t) ≥
@@ -487,8 +486,8 @@ p(∆t)
 
 (14)
 
-+
 min (|+⟩⟨+|, ∆t) = Θ k T γ ln 1
++
 achieving Pcyc
 B
 γ∆t as γ∆t → 0 (saturated by a fresh-copy SWAP
@@ -498,9 +497,10 @@ reset with thermalized ancilla). In contrast, any full-rank ρδ (δ ∈ (0, 12 
 min
 lim Pcyc
 (ρδ , ∆t) = kB T (1 − 2δ) ln
++
 2
 δ
-∆t→0+
+∆t→0
 
 
 
@@ -543,88 +543,80 @@ Part (c) follows from
 (stroboscopic_binary_entropy_log_lower); saturation holds because swapping ρ∆t with a fresh
 copy of |+⟩⟨+| prepared reversibly from τβ via a work battery consumes exactly kB T ∆S =
 kB T H2 (p(∆t)).
-Theorem 2.6 (Covariant Incoherent-Battery No-Go and Joint Work–Coherence Conservation).
+Theorem 2.6 (Covariant Incoherent-Battery No-Go and Joint Work–Asymmetry Conservation).
 Suppose the restoration channel Es is time-translation covariant with respect to H + HW (as required
-by thermal operations [17, 2]). Then:
-
+by thermal operations [17, 2]), let ∆H+HW denote the joint energy pinching onto the eigenspaces of
+H + HW , and define the joint time-translation asymmetry AH+HW (X) := S(X∥∆H+HW [X]). Write
+′ := Tr η. Then:
+η := Es (ρ∆t ⊗ σW ), ρ′ := TrW η, and σW
+S
 6
 
-(a) Incoherent-battery impossibility: If the battery is energy-diagonal ([σW , HW ] = 0, so
-C∆ (σW ) = 0) and the system suffered strict coherence loss ∆C(ρ, ∆t) > 0, then no covariant
-restoration channel can restore ρ: the output state ρ′ = TrW [Es (ρ∆t ⊗ σW )] strictly obeys
-C∆ (ρ′ ) < C∆ (ρ).
-(b) Joint work and clock-coherence conservation: With a coherence-bearing reference/clock
-battery (C∆ (σW ) > 0), exact restoration (ρ′ = ρ) simultaneously requires both thermodynamic
-work and clock-coherence expenditure:
-′
-C∆ (σW ) − C∆ (σW
-) ≥ ∆C(ρ, ∆t). (15)
-
+(a) Incoherent-battery impossibility (unconditional, with arbitrary S–W resonances):
+If the battery is energy-diagonal ([σW , HW ] = 0, so C∆ (σW ) = 0) and the system suffered strict
+coherence loss ∆C(ρ, ∆t) > 0, then no (H + HW )-covariant channel can restore ρ: the output
+strictly obeys C∆ (ρ′ ) ≤ C∆ (ρ∆t ) < C∆ (ρ).
+(b) Universal work, joint-asymmetry, and initial-battery bounds: For any battery σW and
+any (H + HW )-covariant channel achieving exact restoration (ρ′ = ρ),
 Wcyc (s) ≥ kB T ∆Ddiag (ρ, ∆t) + ∆C(ρ, ∆t) ,
 
 
 
 
-Proof. Time-translation covariance Es ◦ ∆SW = ∆SW ◦ Es implies by data processing of relative
-entropy that total coherence is non-increasing:
-C∆ (ρ∆t ) + C∆ (σW ) = C∆ (ρ∆t ⊗ σW ) ≥ C∆ (η),
+AH+HW (η) ≤ AH+HW (ρ∆t ⊗ σW ),
 
-η := Es (ρ∆t ⊗ σW ).
+C∆ (σW ) ≥ ∆C(ρ, ∆t).
 
-′ = Tr η, data processing
-Furthermore, for any bipartite state η with marginals ρ′ = TrW η and σW
-S
-of quantum mutual information under the local CPTP pinching channel ∆SW = ∆S ⊗ ∆W gives
-I(S : W )η ≥ I(S : W )∆SW (η) , which rearranges directly to unconditional superadditivity of relative
-entropy of coherence:
+(15)
+
+(c) Exact local battery-depletion conservation under local-pinching covariance: If in
+addition Es commutes with the local product pinching ∆SW := ∆S ⊗∆W (in particular, whenever
+H and HW have no non-trivial cross-resonances Ei + εa = Ej + εb with Ei ̸= Ej , so that
+∆H+HW = ∆S ⊗ ∆W ), then exact restoration (ρ′ = ρ) further obeys
 ′
-C∆ (η) − C∆ (ρ′ ) − C∆ (σW
-) = I(S : W )η − I(S : W )∆SW (η) ≥ 0.
-′ ) ≤
-Combining the two inequalities with C∆ (ρ∆t ) = C∆ (ρ) − ∆C(ρ, ∆t) gives C∆ (ρ′ ) + C∆ (σW
-′
-C∆ (ρ) − ∆C(ρ, ∆t) + C∆ (σW ). For (a), setting C∆ (σW ) = 0 and C∆ (σW ) ≥ 0 yields C∆ (ρ′ ) ≤
-C∆ (ρ) − ∆C(ρ, ∆t) < C∆ (ρ) (covariant_incoherent_battery_nogo). For (b), setting ρ′ = ρ yields
-′ ) ≥ ∆C(ρ, ∆t), paired with Theorem 2.5(a) (joint_work_coherence_conservation).
 C∆ (σW ) − C∆ (σW
-
-3
-
-Layer II: Exact Secular-Breakdown Threshold and JumpOperator Delocalization
-
-Version 1 observed that the strict-secular Davies generator can sustain a separation-independent
-ω = 0 coherence-decay floor whose jump operator has ∼ 90% of its weight outside the local coupling
-site, yet left open whether the secular approximation remains valid as spatial separation ϵ grows and
-inter-site hybridization splittings shrink exponentially. We now resolve this question analytically on
-an exact, completely solvable finite-dimensional model.
-
-3.1
-
-Exact Hybridized Probe–Sink Dimer and Non-Secular Crossover
-
-Consider two coupled single-excitation modes—a probe mode a1 and a sink-adjacent mode a2 —with
-effective tunneling splitting Ω(ϵ) > 0 mediated across a gapped buffer of width ϵ:
-Hdim (ϵ) = ω0 (a†1 a1 + a†2 a2 ) + Ω(ϵ)(a†1 a2 + a†2 a1 ),
+) ≥ ∆C(ρ, ∆t).
 
 (16)
 
-coupled to a strictly local zero-temperature Markovian sink acting exclusively on site 2 with local
-decay rate γloc > 0:
-Lexact (ρ) = −i[Hdim (ϵ), ρ] + γloc
+Proof. Time-translation covariance with respect to H + HW implies exact commutation with the
+joint energy pinching Es ◦ ∆H+HW = ∆H+HW ◦ Es (not, in general, with ∆S ⊗ ∆W ). By data
+processing of relative entropy, AH+HW (η) ≤ AH+HW (ρ∆t ⊗ σW ). Moreover, the partial trace TrW
+is strictly (H + HW → H)-covariant: tracing over W equates the W -eigenindices (a = b), so
+Ei + εa = Ej + εa ⇐⇒ Ei = Ej , giving TrW ◦∆H+HW = ∆S ◦ TrW identically; data processing
+under TrW therefore yields C∆ (ρ′ ) = AH (TrW η) ≤ AH+HW (η).
+For (a), when [σW , HW ] = 0, the product state ρ∆t ⊗ σW has no off-diagonal W -elements,
+so ∆H+HW [ρ∆t ⊗ σW ] = ∆S [ρ∆t ] ⊗ σW and hence AH+HW (ρ∆t ⊗ σW ) = C∆ (ρ∆t ) =
+C∆ (ρ) − ∆C(ρ, ∆t). Chaining the inequalities gives C∆ (ρ′ ) ≤ C∆ (ρ) − ∆C(ρ, ∆t) < C∆ (ρ)
+(covariant_incoherent_battery_nogo).
+For (b), because local pinching is finer than joint pinching (∆SW = ∆SW ◦ ∆H+HW ),
+pinching increases von Neumann entropy, S(∆H+HW [X]) ≤ S(∆SW [X]), whence AH+HW (X) ≤
+C∆SW (X) for every bipartite state X. Applied to X = ρ∆t ⊗ σW at ρ′ = ρ, this gives
+C∆ (ρ) ≤ AH+HW (η) ≤ AH+HW (ρ∆t ⊗ σW ) ≤ C∆ (ρ∆t ) + C∆ (σW ), so C∆ (σW ) ≥ ∆C(ρ, ∆t)
+(covariant_single_cycle_battery_budget), paired with Theorem 2.5(a).
+For (c), when Es ◦∆SW = ∆SW ◦Es , data processing under Es gives C∆SW (η) ≤ C∆SW (ρ∆t ⊗σW ) =
+C∆ (ρ∆t ) + C∆ (σW ). Meanwhile, data processing of quantum mutual information under the local
+CPTP channel ∆SW gives I(S : W )η ≥ I(S : W )∆SW (η) , which rearranges directly to unconditional
+superadditivity of local product coherence:
+′
+C∆SW (η) − C∆ (ρ′ ) − C∆ (σW
+) = I(S : W )η − I(S : W )∆SW (η) ≥ 0.
+
+Setting ρ′ = ρ yields (16) (joint_work_coherence_conservation).
+Remark 2.7 (Sharpness of the resonant boundary). The local-pinching hypothesis in Theorem 2.6(c)
+cannot be dropped when H and HW share resonant transitions:
+for identical qubits H = HW = |1⟩⟨1|,
+
+1 1 i
+√
+the energy-conserving unitary Ures = diag(1, 2 i 1 , i) commutes with H + HW and ∆H+HW but
+fails to commute with ∆S ⊗ ∆W on the degenerate {|01⟩, |10⟩} subspace (verified symbolically in
+Suite 1 of src/exact_verify.py). Because C∆SW (η) − AH+HW (η) = S(∆SW [η]) − S(∆H+HW [η]) can be
+′ ) may fall strictly
+strictly positive on resonant outputs, local battery depletion C∆ (σW ) − C∆ (σW
+below ∆C(ρ, ∆t) under resonant (H + HW )-covariant thermal operations, whereas the universal
+joint-asymmetry monotonicity and initial-battery bound of (b) remain unconditionally exact.
 7
-
-
-
-1
-a2 ρa†2 − {a†2 a2 , ρ}
-
-
-
-2
-
-.
-
-(17)
 
 Pure | + ⟩⟨ + | (δ = 0): ∼ 12 ln(1/γΔt)
 Leading asymptote 12 ln(1/γΔt)
@@ -661,20 +653,22 @@ Normalized cycle power Pcyc
 
 (a) Pure-State Logarithmic Divergence vs. Full-Rank Plateau
 
+(b) Exact Secular-Breakdown & Overdamped Zeno Crossover
+
 10−1
 10−2
 10−3
+
+10−5
+
+100
+
 Secular Davies plateau γloc/4
 Exact sandwich [2Ω2/γloc, 4Ω2/γloc]
 Exact non-secular κamp(ε)
 Secular breakdown εsec = log2 (4Δ0/γloc) = 3
 
 10−4
-10−5
-
-100
-
-(b) Exact Secular-Breakdown & Overdamped Zeno Crossover
 
 0
 
@@ -703,9 +697,49 @@ target ρδ (δ > 0) converges to the finite continuous-time plateau 1−2δ
 γloc = 1, ϵsec = log2 (4∆0 /γloc ) = 3): the strict-secular Davies generator predicts a flat separationindependent plateau γloc /4 (dashed crimson), whereas the exact non-secular Liouvillian undergoes
 a sharp crossover at the exceptional point ϵ = ϵsec into exponential suppression enclosed by the
 non-asymptotic sandwich [2Ω2 /γloc , 4Ω2 /γloc ] (Theorem 3.1).
+
+3
+
+Layer II: Exact Secular-Breakdown Threshold and JumpOperator Delocalization
+
+Version 1 observed that the strict-secular Davies generator can sustain a separation-independent
+ω = 0 coherence-decay floor whose jump operator has ∼ 90% of its weight outside the local coupling
+site, yet left open whether the secular approximation remains valid as spatial separation ϵ grows and
+inter-site hybridization splittings shrink exponentially. We now resolve this question analytically on
+an exact, completely solvable finite-dimensional model.
+
+3.1
+
+Exact Hybridized Probe–Sink Dimer and Non-Secular Crossover
+
+Consider two coupled single-excitation modes—a probe mode a1 and a sink-adjacent mode a2 —with
+effective tunneling splitting Ω(ϵ) > 0 mediated across a gapped buffer of width ϵ:
+Hdim (ϵ) = ω0 (a†1 a1 + a†2 a2 ) + Ω(ϵ)(a†1 a2 + a†2 a1 ),
+
+(17)
+
+coupled to a strictly local zero-temperature Markovian sink acting exclusively on site 2 with local
+decay rate γloc > 0:
+Lexact (ρ) = −i[Hdim (ϵ), ρ] + γloc
+
+
+
+1
+a2 ρa†2 − {a†2 a2 , ρ}
+
+
+
+2
+
+.
+
+(18)
+
 Restricting to the vacuum and single-excitation subspace H3 = span{|00⟩, |10⟩, |01⟩} yields an exact
 9 × 9 Liouvillian superoperator Lexact .
-In contrast, the strict-secular Davies generator
+8
+
+In contrast, the strict-secular Davies generator
 √ [4] diagonalizes Hdim (ϵ) into delocalized symmetric/antisymmetric eigenmodes a± = (a1 ± a2 )/ 2 with energies ω0 ± Ω(ϵ) (Bohr gap ∆ω(ϵ) = 2Ω(ϵ)),
 √
 expands a2 = (a+ − a− )/ 2, and drops the rotating cross terms a+ ρa†− and a− ρa†+ :
@@ -718,7 +752,7 @@ D[a− ](ρ),
 2
 2
 
-D[L](ρ) := LρL† − 12 {L† L, ρ}. (18)
+D[L](ρ) := LρL† − 12 {L† L, ρ}. (19)
 
 Theorem 3.1 (Exact Secular-Breakdown Threshold and Non-Secular Zeno Crossover). Let γloc > 0
 and Ω(ϵ) = ∆0 rϵ with ∆0 > 0 and 0 < r < 1. Define the exact secular-breakdown separation
@@ -728,7 +762,7 @@ ln(4∆0 /γloc )
 .
 ln(1/r)
 
-(19)
+(20)
 
 (a) Exact spectrum of Lexact : In the rotating frame at ω0 , the vacuum–single-excitation!coher0
 −iΩ
@@ -752,13 +786,11 @@ s
 
 − Ω(ϵ)2 .
 
-(20)
+(21)
 
 The slowest non-zero coherence amplitude decay rate κamp (ϵ) := Re(−µ+ (ϵ)) and population
 decay rate κpop (ϵ) = 2κamp (ϵ) obey three exact regimes:
-8
-
-• Underdamped / secular-valid regime (ϵ < ϵsec ⇐⇒ 4Ω(ϵ) > γloc ): κamp (ϵ) = γloc /4 and
+• Underdamped / secular-valid regime (ϵ < ϵsec ⇐⇒ 4Ω(ϵ) > γloc ): κamp (ϵ) = γloc /4 and
 κpop (ϵ) = γloc /2 (flat plateau).
 • Exceptional point (ϵ = ϵsec ⇐⇒ 4Ω(ϵ) = γloc ): µ+ = µ− = −γloc /4, continuous crossover
 with κamp (ϵsec ) = γloc /4.
@@ -782,35 +814,45 @@ r ,
 γloc
 γloc
 
-(21)
+(22)
 
 with κamp (ϵ) < γloc /4 strictly for every ϵ > ϵsec .
-(b) Non-commuting order of limits and failure of Lsec : For every Ω > 0, the strict-secular
-generator Lsec has exact Ω-independent spectrum {0(1) , (−γloc /4)(4) , (−γloc /2)(4) }, predicting
-the flat plateau κsec
-amp (ϵ) = γloc /4 for all ϵ ≥ 0 (failing qualitatively whenever ϵ > ϵsec ). Hence
+(b) Non-commuting order of limits and failure of Lsec : For every Ω > 0, in the ω0 rotating frame the full strict-secular generator Lsec in (19) has exact complex 9 × 9 spectrum
+{0(1) , (−γloc /4 ± iΩ)(2) , (−γloc /2)(2) , (−γloc /2 ± 2iΩ)(1) }. Its real parts (equivalently, the full
+γloc
+spectrum of the interaction-picture dissipator Dsec := γloc
+2 D[a+ ]+ 2 D[a− ]) are Ω-independently
+{0(1) , (−γloc /4)(4) , (−γloc /2)(4) }, predicting the flat plateau κsec
+amp (ϵ) = γloc /4 for all ϵ ≥ 0 (failing
+qualitatively whenever ϵ > ϵsec ). Hence
+lim
+
+lim
+
+ϵ→∞ γloc →0+
+
 1
 κamp (ϵ)
 κamp (ϵ)
 =
 ̸= 0 = lim lim
 .
-ϵ→∞ γloc →0+
++
+ϵ→∞
 γloc
 4
 γloc
-γloc →0+ ϵ→∞
-lim
+γloc →0
 
-lim
-
-(22)
+(23)
 
 Proof. Computing ċ1 = ⟨10|Lexact (ρ)|00⟩ = −iΩc2 and ċ2 = ⟨01|Lexact (ρ)|00⟩ = −iΩc1 − γloc
 2 c2
 gives Mcoh directly, with characteristic polynomial µ(µ + γloc /2) + Ω2 = 0 (dimer_charpoly_roots). For
-4Ω > γloc , the radical in (20) is purely imaginary, so Re(−µ± ) = γloc /4. For 4Ω = γloc , s = 0
-(exceptional_point_continuity). For 0 < 4Ω < γloc , 0 < s < γloc /4, and multiplying numerator and
+4Ω > γloc , the radical in (21) is purely imaginary, so Re(−µ± ) = γloc /4. For 4Ω = γloc , s = 0
+9
+
+(exceptional_point_continuity). For 0 < 4Ω < γloc , 0 < s < γloc /4, and multiplying numerator and
 denominator of γloc /4 − s by γloc /4 + s > 0 gives the exact identity
 κamp (ϵ) =
 
@@ -820,15 +862,15 @@ denominator of γloc /4 − s by γloc /4 + s > 0 gives the exact identity
 γloc /4 + s
 γloc /4 + s(ϵ)
 
-(overdamped_rationalization_identity). Since γloc /4 ≤ γloc /4 + s(ϵ) ≤ γloc /2, taking reciprocals immediately yields (21) (overdamped_lower_sandwich, overdamped_upper_sandwich, and overdamped_population_sandwich),
-and s > 0 gives κamp < γloc /4 (overdamped_strictly_below_secular_plateau). The threshold condition
-4∆0 rϵ < γloc ⇐⇒ ϵ ln(1/r) > ln(4∆0 /γloc ) is secular_threshold_characterization. Finally, in the
-{|00⟩, |+⟩, |−⟩} basis Lsec is independent of Ω with exact eigenvalues {0(1) , (−γloc /4)(4) , (−γloc /2)(4) },
-verified symbolically on the full 9 × 9 superoperator in Suite 2 of src/exact_verify.py: at γloc = 4 and
+(overdamped_rationalization_identity). Since γloc /4 ≤ γloc /4 + s(ϵ) ≤ γloc /2, taking reciprocals immediately yields (22) (overdamped_lower_sandwich, overdamped_upper_sandwich, and overdamped_population_sandwich),
+and s > 0 gives κamp < γloc /4 (overdamped_strictly_below_secular_plateau). The threshold condition 4∆0 rϵ < γloc ⇐⇒ ϵ ln(1/r) > ln(4∆0 /γloc ) is secular_threshold_characterization. Finally, in
+the {|00⟩, |+⟩, |−⟩} eigenbasis (Hdim (ϵ) − ω0 N = diag(0, +Ω, −Ω)), the interaction-picture dissipator Dsec is independent of Ω with exact eigenvalues {0(1) , (−γloc /4)(4) , (−γloc /2)(4) }, while
+retaining −i[Hdim (ϵ), ρ] adds the coherent Bohr shifts ±iΩ and ±2iΩ without altering any decay rate; both 9 × 9 superoperators are verified symbolically in Suite 2 of src/exact_verify.py: at
 (1)
-Ω = 3/5, Lexact has exact spectrum {0(1) , (− 51 )(2) , (− 25 )(1) , (−2)(2) , (− 95 )(2) , (− 18
-5 ) }, whereas Lsec
-remains frozen at {0(1) , (−1)(4) , (−2)(4) }.
+γloc = 4 and Ω = 3/5, Lexact has exact spectrum {0(1) , (− 15 )(2) , (− 25 )(1) , (−2)(2) , (− 59 )(2) , (− 18
+5 ) },
+whereas Lsec has exact spectrum {0(1) , (−1 ± 35 i)(2) , (−2)(2) , (−2 ± 65 i)(1) } with decay rates frozen
+at {0(1) , (−1)(4) , (−2)(4) }.
 
 3.2
 
@@ -853,7 +895,7 @@ X
 
 |ψk (N )|2 |ψk ⟩⟨ψk |.
 
-(23)
+(24)
 
 k=1
 
@@ -862,11 +904,9 @@ coupling site N as
 |S(0)N N |2
 wout (N ) := 1 −
 .
-(24)
+(25)
 ∥S(0)∥2F
-9
-
-Theorem 3.2 (Exact Secular Zero-Frequency Delocalization). For every N ≥ 2:
+Theorem 3.2 (Exact Secular Zero-Frequency Delocalization). For every N ≥ 2:
 (a) Flux-split periodic ring: For plane-wave eigenmodes |ψk (j)|2 = 1/N (with generic Aharonov–
 Bohm flux lifting k ↔ −k degeneracies), Sring (0) = N1 IN , ∥Sring (0)∥2F = 1/N , Sring (0)N N =
 1/N , and
@@ -877,7 +917,7 @@ wout
 (N ) = 1 −
 =
 ,
-(25)
+(26)
 N
 N
 which equals exactly 9/10 = 90% at N = 10 and approaches 100% monotonically as N → ∞.
@@ -894,16 +934,16 @@ open
 wout
 (N ) = 1 −
 
+3
 2N − 1
 1
-3
 =
 ≥ ,
 2(N + 1)
 2N + 2
 2
 
-(26)
+(27)
 
 open
 open
@@ -911,7 +951,10 @@ yielding wout
 (10) = 19/22 ≈ 86.36% at N = 10 and wout
 (14) = 27/30 = 90% at N = 14
 (Figure 3(a)).
-4
+
+10
+
+4
 Proof. For any orthonormal basis {|ψk ⟩}, ∥S(0)∥2F = N
 S(0)N N = ⟨N |S(0)|N ⟩ =
 k=1 |ψk (N )| while
@@ -921,30 +964,11 @@ PN
 2
 2
 2
-(N
-)|
-=
-∥S(0)∥
-.
-Hence
-w
-(N
-)
-=
-1
-−
-∥S(0)∥
-.
-For
-(a),
-|ψ
-out
-k
-k=1
+k=1 |ψk (N )| = ∥S(0)∥F . Hence wout (N ) = 1 − ∥S(0)∥F . For (a),
 k=1 (1/N ) = 1/N , giving
-F
-F
-(25). For (b), set M := N + 1 ≥ 3 and note sin4 (πkN/M ) = sin4 (πk/M ). Since sin4 (0) = 0 and
+4
+4
+(26). For (b), set M := N + 1 ≥ 3 and note sin (πkN/M ) = sin (πk/M ). Since sin4 (0) = 0 and
 4x
 sin4 x = 3−4 cos 2x+cos
 ,
@@ -956,9 +980,7 @@ N
 X
 k=1
 
-sin
-
-4
+sin4
 
 
 
@@ -1003,7 +1025,7 @@ k=0
 8
 
 where ω1 = e2πi/M ̸= 1 and ω2 = e4πi/M ̸= 1 (valid because M ≥ 3 divides neither 1 nor 2).
-Multiplying by (2/M )2 = 4/M 2 gives ∥Sopen (0)∥2F = 2(N3+1) and hence (26) (verified symbolically via
+Multiplying by (2/M )2 = 4/M 2 gives ∥Sopen (0)∥2F = 2(N3+1) and hence (27) (verified symbolically via
 roots of unity in Suite 4 of src/exact_verify.py and machine-checked in ring_secular_delocalization_weight,
 open_chain_secular_delocalization_weight).
 Remark 3.3 (Resolution of the Layer II–III tension). Theorems 3.1 and 3.2 jointly explain why
@@ -1024,9 +1046,8 @@ then wrote Pextra ≳ kB T Kν (mϵ)C ∆ (ρ), committing both a dimensional er
 and an inequality-direction inversion (pairing an upper rate bound with a lower power bound). We
 resolve both completely with an explicit lattice Hamiltonian, exact Chebyshev Green’s functions,
 and certified two-sided envelopes.
-10
 
-4.1
+4.1
 
 Explicit Gapped Lattice Buffer and Exact 12-Decade Green’s Function
 
@@ -1047,7 +1068,7 @@ MN (µ) j,j±1 = −2µ
 
 (1 ≤ j ≤ N − 1).
 
-(27)
+(28)
 
 On Z, the Fourier symbol of M (µ) is ω 2 (k) = µ2 + 4 − 4µ cos k ∈ [(µ − 2)2 , (µ + 2)2 ], so M (µ)
 has spectral gap ∆buf (µ) = |µ − 2|, which closes precisely at criticality µ = 2. Define the complex
@@ -1058,17 +1079,19 @@ cosh q(ω) :=
 .
 4µ
 
-(28)
+(29)
 
 Couple a sub-gap probe at site 1 (frequency ωb ≥ 0) to a strictly local Markovian sink at site
 N = ϵ + 1 with sink rate γs > 0, producing the non-Hermitian effective buffer matrix Meff (ϵ) :=
-MN (µ) − ωb2 IN − iγs |N ⟩⟨N |. By the Schur complement for weak probe coupling gp (in units where
+11
+
+MN (µ) − ωb2 IN − iγs |N ⟩⟨N |. By the Schur complement for weak probe coupling gp (in units where
 gp2 sets the frequency scale Γ0 ), the induced probe decay rate is κSchur (ϵ) := Γ0 Im [Meff (ϵ)−1 ]1,1
 (units s−1 ).
 Theorem 4.1 (Exact Finite-Chain Combes–Thomas Law and Non-Tautological Prefactor Sandwich).
 Let µ > 0, ωb ≥ 0, N = ϵ + 1, and G(ωb2 ) := (MN (µ) − ωb2 IN )−1 whenever ωb2 ∈
 / spec(MN (µ)).
-(a) Three spectral regimes of (28):
+(a) Three spectral regimes of (29):
 • Sub-gap (ωb2 < (µ − 2)2 ): cosh q(ωb ) > 1, so q(ωb ) = Re q(ωb ) > 0 is strictly real positive.
 1
 • Criticality (µ = 2, ωb = 0): cosh q(0) = 1, q = 0, and G1,ϵ+1 (0) = 4(ϵ+2)
@@ -1093,7 +1116,7 @@ e−q
 2µ sinh((ϵ + 2)q)
 2µ
 
-(29)
+(30)
 
 and G1,ϵ+1 (ωb2 ) satisfies the non-tautological ϵ-independent two-sided sandwich
 (1 − e−2q )e−q −qϵ
@@ -1104,23 +1127,24 @@ e .
 2µ
 2µ
 
-(30)
+(31)
 
 (c) Exact Sherman–Morrison Schur rate and uniform two-sided exponential envelope:
-For every γs > 0 and ϵ ∈ N0 ,
+Under the sub-gap hypothesis ωb2 < (µ − 2)2 of (b), for every γs > 0 and ϵ ∈ N0 ,
 κSchur (ϵ) = Γ0
 
 γs G1,ϵ+1 (ωb2 )2
 ,
 1 + γs2 GN,N (ωb2 )2
 
-(31)
+(32)
 
 which obeys the uniform, non-tautological two-sided exponential rate law
 Γ0 cmin e−2 Re q(ωb ) ϵ ≤ κSchur (ϵ) ≤ Γ0 cmax e−2 Re q(ωb ) ϵ ,
-γ g2
 
-(32)
+(33)
+
+γ g2
 
 2 , where g :=
 with explicit ϵ-independent constants cmin := 1+γs 2log2 > 0 and cmax := γs ghi
@@ -1133,7 +1157,45 @@ s bd
 −q
 and ghi = gbd := e2µ .
 
-11
+Proof. Part (a) is algebraic manipulation of (29) (dispersion_subgap_cosh_gt_one, dispersion_critical_
+For (b), write A := MN (µ) − ωb2 IN = 2µ TN (cosh q)
+where TN (x) is the N × N tridiagonal Toeplitz matrix with diagonal 2x and off-diagonals −1. Its
+principal minors are the Chebyshev polynomials of the second kind, det Tm (cosh q) = Um (cosh q) =
+sinh((m+1)q)
+(and m+1 at q = 0). By Cramer’s rule, the (1, N ) cofactor of TN is (−1)1+N (−1)N −1 = 1,
+sinh q
+mu2_cosh_eq_one, dispersion_inband_cosh_le_one).
+
+q)
+1
+and the (N, N ) cofactor is det TN −1 = sinh(N
+sinh q , proving (30) (and G1,ϵ+1 (0) = 4(ϵ+2) at µ = 2, q = 0).
+sinh q
+E−r
+Writing sinh((ϵ+2)q)
+= E ϵ+2
+with E = eq > 1, r = E −1 ∈ (0, 1), the elementary inequalities
+−rϵ+2
+E−r
+E ϵ+2 −rϵ+2 ≤ E ϵ+2 and E −r ≤ E −r2ϵ+3 = rϵ+1 (E ϵ+2 −rϵ+2 ) yield (1−r2 )rϵ+1 ≤ E ϵ+2
+≤ rϵ+1
+−rϵ+2
+for all ϵ ≥ 0 (green_prefactor_lower_bound, green_prefactor_upper_bound), proving (31). For (c), applying
+the Sherman–Morrison rank-1 resolvent identity to (A − iγs |N ⟩⟨N |)−1 gives
+
+(A − iγs |N ⟩⟨N |)−1 1,1 = G1,1 +
+
+
+
+
+
+iγs G21,N
+γs G21,N (i − γs GN,N )
+= G1,1 +
+.
+1 − iγs GN,N
+1 + γs2 G2N,N
+12
 
 Table 1: Exact rational verification of Theorem 4.1 (µ = 5, ωb = 2, eq = 2, γs = 1, Γ0 = 1).
 Every entry is an exact rational computed via SymPy LUsolve in Suite 3 of src/exact_verify.py (zero
@@ -1175,45 +1237,8 @@ Rescaled 4ϵ κSchur (ϵ)
 ≈ 1.40274 × 10−3 (> 7 dec.)
 → 9/6416 ≈ 1.40274 × 10−3 (> 12 dec.)
 
-Proof. Part (a) is algebraic manipulation of (28) (dispersion_subgap_cosh_gt_one, dispersion_critical_
-mu2_cosh_eq_one, dispersion_inband_cosh_le_one). For (b), write A := MN (µ) − ωb2 IN = 2µ TN (cosh q)
-where TN (x) is the N × N tridiagonal Toeplitz matrix with diagonal 2x and off-diagonals −1. Its
-principal minors are the Chebyshev polynomials of the second kind, det Tm (cosh q) = Um (cosh q) =
-sinh((m+1)q)
-(and m+1 at q = 0). By Cramer’s rule, the (1, N ) cofactor of TN is (−1)1+N (−1)N −1 = 1,
-sinh q
-q)
-1
-and the (N, N ) cofactor is det TN −1 = sinh(N
-sinh q , proving (29) (and G1,ϵ+1 (0) = 4(ϵ+2) at µ = 2, q = 0).
-sinh q
-E−r
-Writing sinh((ϵ+2)q)
-= E ϵ+2
-with E = eq > 1, r = E −1 ∈ (0, 1), the elementary inequalities
-−rϵ+2
-E−r
-≤ rϵ+1
-E ϵ+2 −rϵ+2 ≤ E ϵ+2 and E −r ≤ E −r2ϵ+3 = rϵ+1 (E ϵ+2 −rϵ+2 ) yield (1−r2 )rϵ+1 ≤ E ϵ+2
-−rϵ+2
-for all ϵ ≥ 0 (green_prefactor_lower_bound, green_prefactor_upper_bound), proving (30). For (c), applying
-the Sherman–Morrison rank-1 resolvent identity to (A − iγs |N ⟩⟨N |)−1 gives
-
-(A − iγs |N ⟩⟨N |)−1 1,1 = G1,1 +
-
-
-
-
-
-γs G21,N (i − γs GN,N )
-iγs G21,N
-= G1,1 +
-.
-1 − iγs GN,N
-1 + γs2 G2N,N
-
-Since A is real symmetric, G1,1 , G1,N , GN,N ∈ R, so taking the imaginary part yields (31) identically.
-Combining (30) with 0 < GN,N < gbd gives (32) (schur_rate_two_sided_envelope).
+Since A is real symmetric, G1,1 , G1,N , GN,N ∈ R, so taking the imaginary part yields (32) identically.
+Combining (31) with 0 < GN,N < gbd gives (33) (schur_rate_two_sided_envelope).
 Example 4.2 (Exact rational 12-decade witness: µ = 5, ωb = 2, eq = 2). At µ = 5, the buffer
 band is [3, 7], so ωb = 2 is strictly sub-gap with cosh q(2) = 25+4−4
 = 54 , sinh q(2) = 34 , eq(2) = 2,
@@ -1226,8 +1251,9 @@ and e−2q(2)ϵ = 4−ϵ . With γs = 1, Γ0 = 1, the uniform sandwich constants
 1
 ≈ 1.4027 × 10−3 and cmax = 400
 = 2.5 × 10−3 . Exact rational SymPy matrix inversions
-(Suite 3 of src/exact_verify.py) match (29)–(31) identically across ϵ = 0, . . . , 12, and at ϵ = 20 yield
-G21,21 < 10−14 (over 12 decades of verified rational suppression; Table 1 and Figure 2(a)).
+(Suite 3 of src/exact_verify.py) match (30)–(32) identically across ϵ = 0, . . . , 12, and at ϵ = 20 yield
+G1,21 (4) ≈ 3.58 × 10−8 , (G1,21 (4))2 < 1.3 × 10−15 , and κSchur (20) < 1.28 × 10−15 (over 12 decades
+of verified rational suppression; Table 1 and Figure 2(a)).
 9
 6416
 
@@ -1242,25 +1268,24 @@ v1 Section 5: The printed expression kB T Kν (mϵ)C∆ (ρ) has physical dimens
 (Energy) ̸= (1, 2, −3) (Power) ( dim_v1_rhs_mismatch). Moreover, combining an upper rate bound
 r ≤ κ↑ with Layer I’s lower power bound P ≥ kB T rC∆ cannot imply P ≥ kB T κ↑ C∆ , as
 witnessed by r = 0 and P = 0 < kB T κ↑ C∆ ( rip_upper_cannot_imply_power_lower).
-
-12
-
-(b) Repaired two-sided power sandwich: Suppose on a full-rank target ρ ∈ D+ (H) the
+(b) Repaired two-sided power sandwich: Suppose on a full-rank coherent target ρ ∈ D+ (H) with
 +
-dimensionless coherence rate r(ρ) := Ċ∆,loss
-(ρ)/C∆ (ρ) (units s−1 ) obeys a certified two-sided
-rate sandwich κ↓ (ϵ) ≤ r(ρ) ≤ κ↑ (ϵ) (both with units s−1 , e.g. κ↓/↑ (ϵ) = Γ0 cmin / max e−2 Re qϵ from
+C∆ (ρ) > 0, the normalized coherence-loss rate r(ρ) := Ċ∆,loss
+(ρ)/C∆ (ρ) (units s−1 , dimension
+↓
+(0, 0, −1)) obeys a certified two-sided rate sandwich κ (ϵ) ≤ r(ρ) ≤ κ↑ (ϵ) (both with units s−1 ,
+e.g. κ↓/↑ (ϵ) = Γ0 cmin / max e−2 Re qϵ from Theorem 4.1), and suppose optimal extra power satisfies
 ∗
-Theorem 4.1), and suppose optimal extra power satisfies the Layer I lower bound Pextra
-(ρ) ≥
+the Layer I lower bound Pextra
+(ρ) ≥ kB T r(ρ)C∆ (ρ) together with η-overhead achievability
 ∗
-kB T r(ρ)C∆ (ρ) together with η-overhead achievability Pextra (ρ) ≤ (1 + η)kB T r(ρ)C∆ (ρ) (η ≥ 0).
-Then both bounds carry exact dimension Power = (1, 2, −3) ( dim_v2_rhs_is_power) and satisfy
+Pextra (ρ) ≤ (1 + η)kB T r(ρ)C∆ (ρ) (η ≥ 0). Then both bounds carry exact dimension Power
+= (1, 2, −3) ( dim_v2_rhs_is_power) and satisfy
 ∗
 kB T κ↓ (ϵ) C∆ (ρ) ≤ Pextra
 (ρ) ≤ (1 + η) kB T κ↑ (ϵ) C∆ (ρ).
 
-(33)
+(34)
 
 Proof. Both parts follow by direct dimensional exponent addition and monotonicity of multiplication
 by kB T ≥ 0, C∆ (ρ) ≥ 0, and 1 + η ≥ 1 (two_sided_power_envelope_sound). In particular, geometric
@@ -1272,8 +1297,9 @@ whereas a maintenance no-go / resource floor (lower-bounding Pextra
 ) requires a lower rate bound
 ↓
 κ (ϵ) plus Layer I.
+13
 
-5
+5
 
 Finite-Temperature (T > 0) Obstructions and Certified RateProxy Discipline
 
@@ -1309,15 +1335,18 @@ z := e−β∆gap ∈ [0, 1),
 
 γ0 > 0.
 
-(34)
+(35)
 
-B ](ρ) + γ D[σ B ](ρ) preserves
-The joint GKLS generator Lth (ρ) = −i[HP + HB + Hint , ρ] + γ↓ D[σ−
+B ](ρ)+γ D[σ B ](ρ) commutes with
+The joint GKLS generator Lth (ρ) = −i[HP +HB +Hint , ρ]+γ↓ D[σ−
 ↑
 +
-the probe’s energy populations identically (Lth (∆P [ρ]) = 0, free baseline!). Decomposing the probe
-off-diagonal element ⟨0|P ρ(t)|1⟩P = c0 (t)|0⟩⟨0|B + c1 (t)|1⟩⟨1|B in the buffer eigenbasis yields the
-exact 2 × 2 evolution matrix
+1
+HP ⊗IB ; writing τβ,B := 1+z (|0⟩⟨0|B +z|1⟩⟨1|B ) for the unique stationary state of the buffer dissipator
+LB , it preserves every probe-diagonal thermal-buffer state identically (Lth (∆P [ρP ] ⊗ τβ,B ) = 0, free
+diagonal baseline) and preserves reduced probe populations for every joint state. Decomposing the
+probe off-diagonal element ⟨0|P ρ(t)|1⟩P = c0 (t)|0⟩⟨0|B + c1 (t)|1⟩⟨1|B in the buffer eigenbasis yields
+the exact 2 × 2 evolution matrix
 
 d c0 (t)
 dt c1 (t)
@@ -1342,31 +1371,28 @@ Ath :=
 γ↑
 +ig − γ↓
 
-(35)
+(36)
 
 Theorem 5.1 (Exact Non-Perturbative T > 0 Thermal-Activation Dephasing Floor). Let γ0 > 0,
 g > 0, ∆gap > 0, z = e−β∆gap ∈ [0, 1), and let Γth (β) := minλ∈spec(Ath ) Re(−λ) be the exact
 asymptotic probe dephasing rate.
 (a) Exact vanishing at T = 0 (z = 0): At zero temperature (z = 0), spec(Ath ) = {−ig, ig − γ0 },
 so Γth (T = 0) = 0 identically (zero elastic dephasing).
-
-13
-
-(b) Exact non-perturbative sandwich for every T > 0 (z ∈ (0, 1)): Setting a := γ0 /2, b := g,
+(b) Exact non-perturbative sandwich for every T > 0 (z ∈ (0, 1)): Setting a := γ0 /2, b := g,
 and δp := (1 − z)/(1 + z), the discriminant D := (a2 − b2 ) − 2iabδp obeys the exact algebraic
 norm identity
 16a2 b2 z
-|D|2 = (a2 − b2 )2 + 4a2 b2 δp2 = (a2 + b2 )2 −
 ,
-(36)
+(37)
+|D|2 = (a2 − b2 )2 + 4a2 b2 δp2 = (a2 + b2 )2 −
 (1 + z)2
 √
 p
 and Γth (β) = a − Re( D) = a − (|D| + a2 − b2 )/2 obeys the universal, non-perturbative,
 separation-independent sandwich for all γ0 , g, β, ∆gap > 0:
-16 γ0 g 2
 4 γ0 g 2
 e−β∆gap
+16 γ0 g 2
 e−β∆gap
 ≤
 Γ
@@ -1374,74 +1400,21 @@ e−β∆gap
 ≤
 .
 th
-γ02 + 4g 2 (1 + e−β∆gap )2
-γ02 + 4g 2 (1 + e−β∆gap )2
+2
+2
+−β∆
+2
+2
+gap )2
+γ0 + 4g (1 + e
+γ0 + 4g (1 + e−β∆gap )2
 
-(37)
+(38)
 
 In particular, for every T > 0, Γth (β) > 0 is strictly positive and independent of any distant sink
-∗
-separation ϵ, inducing an irreducible maintenance power floor Pextra
-(ρ) ≥ kB T Γth (β) C∆ (ρ) > 0
-(Figure 2(b)).
-Proof. Direct computation gives Tr(Ath ) = −γ0 and det(Ath ) = g 2 + igγ0 1−z
-1+z , so the characteristic
-√
-2
-2
-polynomial is λ + 2aλ + b + 2iabδp = 0, whose roots are λ± = −a ± D with D = (a2 − b2 ) − 2iabδp .
-4z
-2
-2
-Identity (36) follows from 1 − δp2 = (1+z)
-2 (thermal_discriminant_norm_identity). At z = 0, |D| = a + b ,
-√
-√
-whence Re( D) = a and Γth = 0 (thermal_floor_zero_at_T0_clean). For z > 0, write rD := Re( D) ≥ 0,
-2 = |D|+a2 −b2 . Then 2(a2 −r 2 ) = (a2 +b2 )−|D|, and multiplying by (a2 +b2 +|D|)
-which satisfies 2rD
-D
-yields the exact factorization
-(a − rD )(a + rD )(a2 + b2 + |D|) =
-
-
-8a2 b2 z
-1 2
-(a + b2 )2 − |D|2 =
-2
-(1 + z)2
-
-(thermal_gap_product_identity). Since 0 ≤ |D| ≤ a2 + b2 and 0 ≤ rD ≤ a, we have a(a2 + b2 ) ≤
-2
-8ab2
-z
-z
-(a + rD )(a2 + b2 + |D|) ≤ 4a(a2 + b2 ). Dividing through gives a2ab
-2 +b2 (1+z)2 ≤ a − rD ≤ a2 +b2 (1+z)2
-(thermal_floor_nonperturbative_lower, thermal_floor_nonperturbative_upper). Substituting a = γ0 /2, b = g
-produces (37) identically (also verified symbolically on exact rational witnesses in Suite 5 of
-src/exact_verify.py).
-
-5.2
-
-Axiomatic Rate-Proxy Certification Calculus and Pathology Witnesses
-
-Version 1 Remarks 4.3–4.4 noted informally that naive rate proxies can produce false positives (the
-withdrawn arrival-window proxy of [7]) or invalid no-go bounds (ceiling-vs-floor confusion). We
-formalize proxy certification through four operational axioms and two sharp refutation theorems.
-Definition 5.2 (Admissible rate-extraction proxy). A functional R[L, ρ] extracting an effective
-coherence-loss rate from a GKLS generator L and state ρ ∈ D+ (H) is admissible if it satisfies:
-(A1) Units and positive homogeneity: R[αL, ρ] = α R[L, ρ] for all α > 0 (units s−1 ).
-(A2) Dissipation-free nullity: R[LH , ρ] = 0 for every purely unitary generator LH (ρ) = −i[H, ρ].
-(A3) Gap-removal sensitivity: When evaluated along a parameterized buffer family MN (µ), R
-cannot certify exponential decay in ϵ at a gapless critical point (µ = 2, ∆buf = 0).
-(A4) Directionality soundness: Every proxy declares a polarity: an upper proxy satisfies
-+
-R↑ [L, ρ] ≥ Ċ∆,loss
-(ρ)/C∆ (ρ) (valid for protection upper bounds), while a lower proxy satisfies
-+
-R↓ [L, ρ] ≤ Ċ∆,loss
-(ρ)/C∆ (ρ) (valid for Layer I power lower bounds).
+separation ϵ, governing the asymptotic exponential decay |c0 (t) + c1 (t)| ∼ e−Γth (β)t (t ≫ γ0−1 )
+of the reduced probe coherence. On an uncorrelated coherent state ρ = ρP ⊗ τβ,B (C∆ (ρP ) > 0),
+LB (τβ,B ) = 0 makes Lth (ρ) purely unitary at t = 0+ , so the instantaneous rate vanishes
 14
 
 (b) Finite-Temperature (T > 0) Thermal-Activation Floor
@@ -1490,7 +1463,7 @@ Buffer separation ε = N − 1
 10−4
 Non-perturbative sandwich [1, 4] ⋅ γ024+γ04gg2 2 (1 +z z)2
 Exact thermal dephasing floor Γth(β)
-Maintenance power floor Pth/Δgap = Γth/(βΔgap)
+Thermal power scale kBTΓth/Δgap = Γth/(βΔgap)
 
 10−5
 10−6
@@ -1514,12 +1487,101 @@ Figure 2: Exact 12-decade Combes–Thomas rate inheritance and finite-temperatur
 buffer chain MN (µ) at the exact rational point µ = 5, ωb = 2, eq = 2 (navy circles), decaying over
 12+ decades strictly within the uniform ϵ-independent sandwich [cmin 4−ϵ , cmax 4−ϵ ] (shaded band),
 contrasted with the critical gapless control µ = 2, ωb = 0 (crimson squares, algebraic Θ(ϵ−2 ) decay;
-Theorem 4.1). (b) Exact non-perturbative thermal dephasing floor Γth (β) (teal) and normalized
-maintenance power floor Pth /∆gap = Γth /(β∆gap ) (dashed amber) versus β∆gap for γ0 = 2, g = 1,
-enclosed within the universal factor-of-4 sandwich (37) (Theorem 5.1).
-Valid extractions include exact Liouvillian rapidities (Theorem 3.1), Schur-complement resolvent
-widths (Theorem 4.1), and projected Dirichlet-form floors λmin (ES ) on declared operator subspaces
-S.
+Theorem 4.1). (b) Exact non-perturbative thermal dephasing floor Γth (β) (teal) and characteristic
+thermal power scale kB T Γth /∆gap = Γth /(β∆gap ) (dashed amber) versus β∆gap for γ0 = 2, g = 1,
+enclosed within the universal factor-of-4 sandwich (38) (Theorem 5.1).
+2
+
+4g z 2
++
+3
+(Ċ∆,loss
+(ρP ⊗ τβ,B ) = 0) with quadratic short-time onset |c(t)|2 /|c(0)|2 = 1 − (1+z)
+2 t + O(t )
+(verified symbolically in Suite 5 of src/exact_verify.py). Over every finite stroboscopic cycle ∆t >
+0, however, data processing under TrB and Theorem 2.5(a) enforce a strictly positive, separationmin (ρ ⊗ τ
+∆tLth (ρ ⊗
+independent maintenance cost Pcyc
+P
+P
+β,B , ∆t) ≥ (kB T /∆t)[C∆ (ρP ) − C∆ (TrB [e
+τβ,B )])] > 0, setting the characteristic long-cycle thermal power scale kB T Γth (β) plotted in
+Figure 2(b) (and matching kB T Γth (β) C∆ (ρP ) under the coarse-grained Markovian probe
+generator 12 Γth (β)D[σzP ] for ∆t ≫ γ0−1 ).
+
+Proof. Direct computation gives Tr(Ath ) = −γ0 and det(Ath ) = g 2 + igγ0 1−z
+1+z , so the characteristic
+√
+2
+2
+polynomial is λ + 2aλ + b + 2iabδp = 0, whose roots are λ± = −a ± D with D = (a2 − b2 ) − 2iabδp .
+4z
+2
+2
+Identity (37) follows from 1 − δp2 = (1+z)
+2 (thermal_discriminant_norm_identity). At z = 0, |D| = a + b ,
+√
+√
+whence Re( D) = a and Γth = 0 (thermal_floor_zero_at_T0_clean). For z > 0, write rD := Re( D) ≥ 0,
+2 = |D|+a2 −b2 . Then 2(a2 −r 2 ) = (a2 +b2 )−|D|, and multiplying by (a2 +b2 +|D|)
+which satisfies 2rD
+D
+yields the exact factorization
+(a − rD )(a + rD )(a2 + b2 + |D|) =
+
+
+1 2
+8a2 b2 z
+(a + b2 )2 − |D|2 =
+2
+(1 + z)2
+
+(thermal_gap_product_identity). Since 0 ≤ |D| ≤ a2 + b2 and 0 ≤ rD ≤ a, we have a(a2 + b2 ) ≤
+2
+z
+8ab2
+z
+(a + rD )(a2 + b2 + |D|) ≤ 4a(a2 + b2 ). Dividing through gives a2ab
+2 +b2 (1+z)2 ≤ a − rD ≤ a2 +b2 (1+z)2
+(thermal_floor_nonperturbative_lower, thermal_floor_nonperturbative_upper). Substituting a = γ0 /2, b = g
+produces (38) identically (also verified symbolically on exact rational witnesses in Suite 5 of
+src/exact_verify.py).
+
+15
+
+5.2
+
+Axiomatic Rate-Proxy Certification Calculus and Pathology Witnesses
+
+Version 1 Remarks 4.3–4.4 noted informally that naive rate proxies can produce false positives (the
+withdrawn arrival-window proxy of [7]) or invalid no-go bounds (ceiling-vs-floor confusion). We
+formalize proxy certification through four operational axioms and two sharp refutation theorems.
+Definition 5.2 (Admissible rate-extraction proxy). A functional R[L, ρ] extracting an effective
+coherence-loss rate from a GKLS generator L and a coherent full-rank state ρ ∈ D+ (H) with
+C∆ (ρ) > 0 is admissible if it satisfies:
+(A1) Units and positive homogeneity: R[αL, ρ] = α R[L, ρ] for all α > 0 (units s−1 ).
+(A2) Dissipation-free nullity: R[LH , ρ] = 0 for every purely unitary generator LH (ρ) = −i[H, ρ].
+(A3) Gap-removal sensitivity: When evaluated along a parameterized buffer family MN (µ), R
+cannot certify exponential decay in ϵ at a gapless critical point (µ = 2, ∆buf = 0).
+(A4) Directionality soundness: Every proxy declares a polarity: an upper proxy satisfies
++
+R↑ [L, ρ] ≥ Ċ∆,loss
+(ρ)/C∆ (ρ) (valid for protection upper bounds), while a lower proxy satisfies
++
+↓
+R [L, ρ] ≤ Ċ∆,loss (ρ)/C∆ (ρ) (valid for Layer I power lower bounds).
+Model-level spectral rapidities (Theorem 3.1), Schur-complement resolvent widths (Theorem 4.1),
+and asymptotic thermal eigenvalues Γth (β) (Theorem 5.1) satisfy the diagnostic axioms (A1)–(A3)
+as physical decay scales. Promoting any spectral rate to an instantaneous Layer I lower proxy
++
+satisfying (A4) additionally requires proving R↓ [L, ρ] ≤ Ċ∆,loss
+(ρ)/C∆ (ρ) on the declared state class
+(as holds for projected Dirichlet-form or minimal pure-dephasing floors Γmin = mini̸=j Γij on diagonal+
+preserving generators, whereas coupled or non-diagonal-preserving models where Ċ∆,loss
+(ρ) can vanish
++
+on special slices—such as |10⟩⟨00| in Theorem 3.1 or ρP ⊗ τβ,B at t = 0 in Theorem 5.1—require
+finite-time stroboscopic evaluation via Theorem 2.5).
 Theorem 5.3 (Two Constructive Rate-Proxy Pathology Theorems). (a) Ballistic
 arrivalwindow false positive (violates A2 and A3): Consider the gapless (∆buf = 0), strictly
 P
@@ -1527,10 +1589,20 @@ unitary (γs = 0) nearest-neighbor hopping chain H0 = ϵj=1 (|j⟩⟨j + 1| + |j
 N = ϵ + 1. Then (H0k )1,ϵ+1 = 0 for all 0 ≤ k < ϵ and (H0ϵ )1,ϵ+1 = 1. Consequently, the unitary
 transition amplitude across separation ϵ at fixed window time t > 0 obeys the Lieb–Robinson /
 Dyson leading law [15]
-tϵ
-(38)
-⟨ϵ + 1|e−itH0 |1⟩ = + O(tϵ+2 ),
+⟨ϵ + 1|e−itH0 |1⟩ =
+
+(−it)ϵ
++ O(tϵ+2 ),
 ϵ!
+
+⟨ϵ + 1|e−itH0 |1⟩ =
+
+tϵ
++ O(tϵ+2 ),
+ϵ!
+
+(39)
+
 which at t = 1 decays super-exponentially (1/ϵ! ≤ 2−(ϵ−1) for ϵ ≥ 1; ballistic_factorial_
 decay_monotone) despite identically zero dissipation (κtrue = 0) and zero spectral gap. Hence
 any finite-time windowed arrival proxy without a gap-removed and dissipation-free control
@@ -1551,6 +1623,8 @@ c1 = c2 = 21 . Its exact off-diagonal coherence decay rates Γij = 21 k ck (dk,i
 
 Γ12 =
 
+16
+
 1
 ,
 100
@@ -1562,11 +1636,7 @@ c1 = c2 = 21 . Its exact off-diagonal coherence decay rates Γij = 21 k ck (dk,i
 Γmin
 Γ12
 
-(39)
-
-For any coherent state supported in the {|1⟩, |2⟩} sector, the spectral ceiling Γmax = Γ01
-overestimates the minimal maintenance power by more than four orders of magnitude
-15
+(40)
 
 (a) Exact Finite-Size Secular Jump-Operator Delocalization
 
@@ -1671,6 +1741,8 @@ open
 (Theorem 5.3): spurious 1/ϵ! arrival-window decay on a gapless, dissipation-free unitary chain
 (γs = 0) alongside the inset 10,001× ceiling-to-floor spread on our completely positive d = 3
 pure-dephasing witness.
+For any coherent state supported in the {|1⟩, |2⟩} sector, the spectral ceiling Γmax = Γ01
+overestimates the minimal maintenance power by more than four orders of magnitude
 ( d3_ceiling_floor_ratio_witness, ceiling_cannot_lower_bound_minimal_power), refuting any use of spectral
 ceilings to drive Layer I power lower bounds (Figure 3(b)).
 Proof. (a) Since H0 couples only adjacent sites |j⟩ ↔ |j ±1⟩, any walk from site 1 to site ϵ+1 requires
@@ -1678,7 +1750,7 @@ at least ϵ steps, and there is a unique shortest path 1 → 2 → · · · → 
 P
 (−it)k k
 e−itH0 = ∞
-k=0 k! H0 yields (38) immediately (verified symbolically for ϵ = 1, . . . , 6 in Suite 6
+k=0 k! H0 yields (39) immediately (verified symbolically for ϵ = 1, . . . , 6 in Suite 6
 of src/exact_verify.py). For ϵ ≥ 1, (ϵ + 1)! = (ϵ + 1)ϵ! ≥ 2ϵ!, giving super-exponential decay while
 any admissible proxy must return 0 on LH0 (proxy_admissible_homogeneous_zero). (b) Direct substitution
 1
@@ -1709,9 +1781,8 @@ Machine-Checked Lean 4.36.0 and Zero-Float Exact Python Verification
 
 Every algebraic, order-theoretic, dimensional, and rational-witness core of Theorems 2.4–5.3 is
 verified by two independent computational layers hosted in the public MIT repository https:
-//github.com/lluiseriksson/operational-coherence-maintenance-v2 (release tag v1.0.0):
-
-16
+//github.com/lluiseriksson/operational-coherence-maintenance-v2 (release tag v1.0.1):
+17
 
 Table 2: Point-by-point v1-to-v2 repair audit for ARR-2025-13JDAZFXPP81EBY4.
 Archived v1 Defect
@@ -1728,9 +1799,9 @@ Def 2.1 omitted ρ > 0 and
 t → 0+ ; Ċ∆,loss
 (|+⟩⟨+|) = +∞
 
-Complete standalone proofs for all 7 theorems, explicit
-finite-dimensional Hamiltonians/GKLS generators, and
-public MIT GitHub repo + tag v1.0.0
+Complete standalone proofs for all 9 theorems (Theorems
+2.4–5.3), explicit finite-dimensional Hamiltonians/GKLS
+generators, and public MIT GitHub repo + tag v1.0.1
 Proved Support-Regularity Dichotomy (Thm. 2.4) and
 finite-time stroboscopic regularization
 ∗ = Θ(k T γ ln(1/γ∆t)) (Thm. 2.5)
@@ -1746,16 +1817,16 @@ Sections 2–5; GitHub CI (Lean
 Retracted v1 inequality; proved dimensional mismatch
 (1, 2, −2) ̸= (1, 2, −3), constructive direction
 counterexample, and repaired two-sided power sandwich
-(33)
+(34)
 Constructed explicit MN (µ), proved closed-form G1,ϵ+1
 with ϵ-independent [cmin , cmax ] over 12+ decades and
 gapless µ = 2 control
 Proved exact 9 × 9 non-secular crossover at
 ϵsec = ln(4∆0 /γloc )/ ln(1/r), non-asymptotic sandwich
-(21), and exact wout (9/10 ring, 19/22 open at N = 10)
+(22), and exact wout (9/10 ring, 19/22 open at N = 10)
 Solved exact dispersive fluctuator Lindbladian:
 Γth (T = 0) = 0 vs. universal T > 0
-separation-independent floor (37)
+separation-independent floor (38)
 Formalized axioms (A1)–(A4) + ballistic 1/ϵ! and d = 3
 10,001× witnesses; clarified v1 historical import vs.
 canonical v2 record
@@ -1803,7 +1874,7 @@ Suite 6; Thm. 5.3; Sec. 1
 ProxyAndDimensions.lean) plus AuditAxioms.lean (Table 3).
 Running lake build and lake env lean
 lean/AuditAxioms.lean confirms 0 sorry, 0 warnings, 0 native_decide, and axioms strictly within
-[propext, Classical.choice, Quot.sound] (42 of 48 declarations depend on zero axioms).
+[propext, Classical.choice, Quot.sound] (42 of 49 declarations depend on zero axioms).
 2. AST-Audited Zero-Float Python/SymPy Verification (7 suites, 8/8 pytest -W error):
 The AST gate src/ast_zero_float_audit.py enforces zero floating-point/complex literals, zero
 float/complex/evalf/N calls, and zero numpy/scipy/math imports across all files in src/ and tests/. The
@@ -1817,10 +1888,10 @@ matrix powers, d = 3 dephasing rates, and dimensional checks.
 Scope, Limitations, and Formalization Boundary
 
 To keep our claims strictly calibrated, we explicitly demarcate four boundaries:
-1. Lean 4 vs. prose boundary: Our standalone zero-Mathlib Lean 4.36.0 formalization machinechecks the abstract ordered-field/exp-log algebra, exact dimensional exponent arithmetic, nonasymptotic overdamped and thermal sandwiches, finite-chain Green’s-function prefactor inequalities, and exact integer/rational witnesses (48 declarations). Matrix spectral calculus
+1. Lean 4 vs. prose boundary: Our standalone zero-Mathlib Lean 4.36.0 formalization machinechecks the abstract ordered-field/exp-log algebra, exact dimensional exponent arithmetic, nonasymptotic overdamped and thermal sandwiches, finite-chain Green’s-function prefactor inequalities, and exact integer/rational witnesses (49 declarations). Matrix spectral calculus
 (differentiating Tr(ρt ln ρt ) on D+ (H), data processing of Umegaki relative entropy, Cramer’s rule
 
-17
+18
 
 Table 3: Cross-reference of manuscript theorems to the 48 audited Lean 4.36.0 declarations and zero-float Python suites.
 Lean Module (Count)
@@ -1840,7 +1911,7 @@ exp/log foundation
 AST audit
 
 Stroboscopic
-Maintenance.lean (10)
+Maintenance.lean (11)
 
 Thms. 2.4, 2.5, 2.6
 
@@ -1866,6 +1937,7 @@ entropy_production_split, diagonal_contraction_
 coherence_bound, eps_efficient_extra_power_bound,
 unlinked_pair_arbitrarily_negative,
 covariant_incoherent_battery_nogo,
+covariant_single_cycle_battery_budget,
 joint_work_coherence_conservation,
 maclaurin_term_domination, stroboscopic_binary_
 entropy_log_lower
@@ -1919,18 +1991,18 @@ spin lattices with strictly local boundary dissipation (including whether many-b
 can suppress thermal quasiparticle transport) remains an open mathematical physics problem.
 4. Operational interpretation: Following Version 1 Section 6, this framework proposes no
 modified quantum dynamics, collapse mechanism, or ontological interpretation of the quantum–
-classical transition; every resource boundary is purely operational under explicit thermodynamic
-18
+19
 
-control constraints.
+classical transition; every resource boundary is purely operational under explicit thermodynamic
+control constraints.
 
 6.4
 
 Exact Reproducibility Commands
 
 From the root of https://github.com/lluiseriksson/operational-coherence-maintenance
--v2 (tag v1.0.0):
-# 1. Standalone Lean 4.36.0 build (-DwarningAsError=true) & 48-declaration axiom audit
+-v2 (tag v1.0.1):
+# 1. Standalone Lean 4.36.0 build (-DwarningAsError=true) & 49-declaration axiom audit
 lake build && lake env lean lean/AuditAxioms.lean
 # 2. AST zero-float enforcement, exact rational/SymPy verification, and pytest
 python3 src/ast_zero_float_audit.py && python3 src/exact_verify.py && pytest -v -W error
@@ -1965,8 +2037,7 @@ states: Exact covariance, fidelity, and lattice bounds. AIRR.SCIENCE Record ARR-
 [6] L. Eriksson. The conditional maintenance work theorem: Multi-cycle battery-assisted power
 lower bounds, exact pinching and non-tracial Petz-Takesaki decompositions, and Type I
 factorization obstructions. AIRR.SCIENCE Record ARR-2025-76C3S3SSMP8HJ8NF, 2025.
-
-19
+20
 
 [7] L. Eriksson. The Heisenberg cut as a resource boundary: Exact evanescent rate inheritance,
 parity-resolved coherence maintenance, and causal-window diagnostics. AIRR.SCIENCE Record
@@ -2001,6 +2072,6 @@ descriptions of systems weakly coupled to baths. Physical Review A, 105(3):03220
 [21] A. Winter and D. Yang. Operational resource theory of coherence. Physical Review Letters,
 116(12):120404, 2016.
 
-20
+21
 
 
